@@ -11,7 +11,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req, res) => {
     res.json({
-        message: 'API de Rastreamento - Dr. Cash',
+        message: 'API de Rastreamento Multi-Plataforma',
         status: 'online',
         endpoints: {
             webhook: '/webhook'
@@ -21,9 +21,9 @@ app.get('/', (req, res) => {
 
 app.use('/webhook', webhookRoutes);
 
-const PORT = 3000;
+const HOST = '0.0.0.0';
 
-app.listen(PORT, () => {
-    console.log('🚀 Servidor rodando em http://localhost:' + PORT);
-    console.log('📍 Webhook endpoint: http://localhost:' + PORT + '/webhook');
+app.listen(PORT, HOST, () => {
+    console.log('🚀 Servidor rodando em http://' + HOST + ':' + PORT);
+    console.log('📍 Webhook endpoint: /webhook');
 });
