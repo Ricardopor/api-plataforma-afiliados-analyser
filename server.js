@@ -21,9 +21,11 @@ app.get('/', (req, res) => {
 
 app.use('/webhook', webhookRoutes);
 
+// ✅ Correto:
 const HOST = '0.0.0.0';
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, HOST, () => {
-    console.log('🚀 Servidor rodando em http://' + HOST + ':' + PORT);
+    console.log(`🚀 Servidor rodando em http://${HOST}:${PORT}`);
     console.log('📍 Webhook endpoint: /webhook');
 });
